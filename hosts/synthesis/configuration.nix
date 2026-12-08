@@ -90,7 +90,7 @@
   networking.hostName = "synthesis";
 
   programs.hyprland.enable = true;
-  programs.niri.enable = true;
+  programs.niri.enable = false;
 
   time.timeZone = "Asia/Kolkata";
 
@@ -178,7 +178,7 @@
     ];
 
     consoleLogLevel = 3;
-    initrd.verbose = false;
+    # initrd.verbose = false;
     loader.timeout = 5;
     supportedFilesystems = ["btrfs" "exfat"];
   };
@@ -336,7 +336,7 @@
   #programs.ssh.startAgent = true;
   services.gnome.gcr-ssh-agent.enable = true;
 
-  services.dbus.packages = [pkgs.gnome-keyring pkgs.gcr];
+  services.dbus.packages = [pkgs.gnome-keyring];# pkgs.gcr];
   # environment.sessionVariables.SSH_AUTH_SOCK = "/run/user/$UID/keyring/ssh";
   environment.variables.SSH_AUTH_SOCK = "/run/user/$UID/gcr/ssh";
 
@@ -452,7 +452,7 @@
   services.power-profiles-daemon.enable = true;
   services.xserver.enable = true;
   #services.xserver.desktopManager.gnome.enable = true;
-  services.desktopManager.gnome.enable = true;
+  services.desktopManager.gnome.enable = false;
   # services.desktopManager.plasma6.enable = true;
   # services.displayManager.defaultSession = "hyprland";
 
@@ -461,7 +461,7 @@
 
 services.displayManager.sddm.enable = false;
 services.displayManager.gdm.enable = false;
-programs.regreet.enable = false;
+services.displayManager.regreet.enable = false;
 services.greetd = {
   enable = true;
   settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time";

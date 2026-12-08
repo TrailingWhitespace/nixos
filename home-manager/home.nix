@@ -103,6 +103,7 @@ in {
     obsidian
     gitkraken
     stremio-linux-shell
+    stremio-service
     kdePackages.filelight
     jdk
     proton-authenticator
@@ -213,7 +214,7 @@ in {
     btop
     gamescope
     inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
-    appimage-run 
+    # appimage-run 
     zed-editor-fhs
     material-symbols
     flutter
@@ -227,13 +228,14 @@ in {
     jetbrains.webstorm
     # jetbrains.rider
     # jetbrains.ruby-mine
+    jetbrains.datagrip
     uwsm
     podman-compose
     warp-terminal
     pnpm
     codex
     ngrok
-    anytype
+    # anytype
     cargo
     rustc
     # rust-analyzer
@@ -249,6 +251,31 @@ in {
         libsoup_3
         webkitgtk_4_1
         librsvg
+        dbeaver-bin
+        sqlitebrowser
+        tableplus
+      #    mpv-unwrapped
+      # libGL
+      # libva
+      # vulkan-loader
+       (appimage-run.override {
+  extraPkgs = pkgs: with pkgs; [
+    mpv-unwrapped
+    libGL
+    libva
+    vulkan-loader
+
+    # WebKit and GTK dependencies
+    webkitgtk_4_1
+    gtk3
+    glib
+    libsoup_3
+    cairo
+    pango
+    gdk-pixbuf
+    alsa-lib
+  ];
+})
   ];
 
   # nixpkgs.config.permittedInsecurePackages = [
@@ -256,6 +283,7 @@ in {
   # ];
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
@@ -270,7 +298,7 @@ in {
     enable = true;
     enableSystemMonitoring = true;
     # dgop.package = inputs.dgop.packages.${pkgs.system}.default;
-    dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    # dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
 
   programs.zsh.dotDir = "${config.xdg.configHome}/zsh";

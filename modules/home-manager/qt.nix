@@ -6,10 +6,10 @@
 }: {
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
     style = {
       name = "kvantum";
-      package = pkgs.layan-gtk-theme;
+      # package = pkgs.layan-gtk-theme;
     };
   };
 }
