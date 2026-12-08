@@ -158,7 +158,7 @@ in {
     neovim
     snapper-gui
     kew
-    floorp-bin
+    # floorp-bin
     librewolf
     # turntable
 
